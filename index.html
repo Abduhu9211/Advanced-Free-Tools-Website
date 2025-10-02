@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">InvoicePro</div>
+            <div class="controls">
+                <div class="language-selector-top">
+                    <select id="languageTop">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="fr">French</option>
+                        <option value="ar">Arabic</option>
+                        <option value="kn">Kannada</option>
+                        <option value="ml">Malayalam</option>
+                        <option value="ta">Tamil</option>
+                        <option value="te">Telugu</option>
+                        <option value="ur">Urdu</option>
+                        <option value="tr">Turkish</option>
+                        <option value="zh">Chinese</option>
+                    </select>
+                </div>
+                
+                <div class="currency-selector-top">
+                    <select id="currencyTop">
+                        <option value="USD">USD ($)</option>
+                        <option value="INR">INR (₹)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="JPY">JPY (¥)</option>
+                        <option value="TRY">Turkish Lira (₺)</option>
+                        <option value="CNY">Chinese Yuan (¥)</option>
+                        <option value="AED">UAE Dirham (د.إ)</option>
+                        <option value="SAR">Saudi Riyal (﷼)</option>
+                        <option value="CAD">Canadian Dollar (C$)</option>
+                        <option value="AUD">Australian Dollar (A$)</option>
+                    </select>
+                </div>
+
+                <div class="toggle-container">
+                    <span>Light</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span>Dark</span>
+                </div>
+                <button class="btn btn-warning" id="resetAll">
+                    <i class="fas fa-redo"></i> Reset All
+                </button>
+                <button class="btn btn-primary" id="saveBranding">
+                    <i class="fas fa-save"></i> Save Branding
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Invoice Details</h2>
+                
+                <div class="branding-options">
+                    <div class="form-group">
+                        <label for="companyLogo">Company Logo</label>
+                        <div class="file-upload">
+                            <input type="file" id="companyLogo" accept="image/*">
+                            <label for="companyLogo" class="file-upload-label">
+                                <i class="fas fa-upload"></i> Upload Logo
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="companyName">Company Name</label>
+                        <input type="text" id="companyName" placeholder="Your Company Name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="companyBusiness">Company Business Field</label>
+                        <input type="text" id="companyBusiness" placeholder="e.g., IT Services, Retail, Manufacturing">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="companyAddress">Company Address</label>
+                        <textarea id="companyAddress" rows="2" placeholder="Company Address"></textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="companyPhone">Company Phone</label>
+                            <input type="text" id="companyPhone" placeholder="Company Phone Number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="companyEmail">Company Email</label>
+                            <input type="email" id="companyEmail" placeholder="Company Email Address">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label for="invoiceNumber">Invoice Number</label>
+                        <input type="text" id="invoiceNumber" placeholder="INV-001">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="invoiceDate">Invoice Date</label>
+                        <input type="date" id="invoiceDate">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate">
+                </div>
+                
+                <h2>Customer Details</h2>
+                
+                <div class="form-group">
+                    <label for="customerName">Customer Name</label>
+                    <input type="text" id="customerName" placeholder="Customer Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerAddress">Customer Address</label>
+                    <textarea id="customerAddress" rows="2" placeholder="Customer Address"></textarea>
+                </div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label for="customerPhone">Customer Phone</label>
+                        <input type="text" id="customerPhone" placeholder="Customer Phone Number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerEmail">Customer Email</label>
+                        <input type="email" id="customerEmail" placeholder="Customer Email Address">
+                    </div>
+                </div>
+                
+                <h2>Invoice Items</h2>
+                
+                <div class="items-header">
+                    <div>#</div>
+                    <div>Item Name</div>
+                    <div>Qty</div>
+                    <div>Price</div>
+                    <div>Tax %</div>
+                    <div>Total</div>
+                    <div>Action</div>
+                </div>
+                
+                <div class="items-container">
+                    <div class="item-row">
+                        <div>
+                            <input type="text" class="item-number" value="1" readonly>
+                        </div>
+                        <div>
+                            <input type="text" class="item-name" placeholder="Item Name">
+                        </div>
+                        <div>
+                            <input type="number" class="item-quantity" placeholder="Qty" min="1" value="1">
+                        </div>
+                        <div>
+                            <input type="number" class="item-price" placeholder="Price" min="0" step="0.01">
+                        </div>
+                        <div>
+                            <input type="number" class="item-tax" placeholder="Tax %" min="0" step="0.1" value="0">
+                        </div>
+                        <div>
+                            <input type="text" class="item-total" placeholder="0.00" readonly>
+                        </div>
+                        <div>
+                            <button class="remove-item" disabled>
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="add-item" id="addItem">
+                    <i class="fas fa-plus"></i> Add Item
+                </button>
+                
+                <div class="totals">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax:</span>
+                        <span id="taxTotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Discount:</span>
+                        <span id="discountTotal">$0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Grand Total:</span>
+                        <span id="grandTotal">$0.00</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="discount">Discount ($)</label>
+                    <input type="number" id="discount" placeholder="Discount Amount" min="0" step="0.01" value="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentLink">Payment Link / UPI ID</label>
+                    <input type="text" id="paymentLink" placeholder="Payment Link or UPI ID">
+                </div>
+                
+                <div class="form-group">
+                    <label for="signature">Digital Signature</label>
+                    <div class="file-upload">
+                        <input type="file" id="signature" accept="image/*">
+                        <label for="signature" class="file-upload-label">
+                            <i class="fas fa-signature"></i> Upload Signature
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Language and Currency selectors removed from here -->
+                
+                <div class="template-selector">
+                    <div class="template-option active" data-template="simple">Simple</div>
+                    <div class="template-option" data-template="modern">Modern</div>
+                    <div class="template-option" data-template="professional">Professional</div>
+                    <div class="template-option" data-template="minimal">Minimal</div>
+                </div>
+                
+                <div class="theme-customizer">
+                    <div class="form-group">
+                        <label>Primary Color</label>
+                        <div style="display: flex; gap: 10px;">
+                            <div class="color-option active" style="background-color: #4361ee;" data-color="#4361ee"></div>
+                            <div class="color-option" style="background-color: #3a0ca3;" data-color="#3a0ca3"></div>
+                            <div class="color-option" style="background-color: #f72585;" data-color="#f72585"></div>
+                            <div class="color-option" style="background-color: #4cc9f0;" data-color="#4cc9f0"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Font</label>
+                        <select id="fontSelector">
+                            <option value="Poppins">Poppins</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Georgia">Georgia</option>
+                            <option value="Helvetica">Helvetica</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <h2>Invoice Preview</h2>
+                
+                <div class="invoice-preview" id="invoicePreview">
+                    <div class="invoice-header">
+                        <div>
+                            <img id="previewLogo" class="company-logo" src="" alt="Company Logo">
+                        </div>
+                        <div class="company-info-center">
+                            <div id="previewCompanyName" class="company-name">Your Company Name</div>
+                            <div id="previewCompanyBusiness" class="company-business">Business Field</div>
+                            <div id="previewCompanyAddress" class="company-address">Company Address</div>
+                            <div id="previewCompanyPhone" class="company-contact">Phone: </div>
+                            <div id="previewCompanyEmail" class="company-contact">Email: </div>
+                        </div>
+                        <div class="invoice-title" id="previewInvoiceTitle">INVOICE</div>
+                    </div>
+                    
+                    <div class="invoice-details">
+                        <div>
+                            <strong id="previewBillToLabel">Bill To:</strong>
+                            <div id="previewCustomerName">Customer Name</div>
+                            <div id="previewCustomerAddress">Customer Address</div>
+                            <div id="previewCustomerPhone">Phone: </div>
+                            <div id="previewCustomerEmail">Email: </div>
+                        </div>
+                        <div>
+                            <div class="total-row">
+                                <span id="previewInvoiceNoLabel">Invoice No:</span>
+                                <span id="previewInvoiceNumber">INV-001</span>
+                            </div>
+                            <div class="total-row">
+                                <span id="previewInvoiceDateLabel">Invoice Date:</span>
+                                <span id="previewInvoiceDate">01/01/2023</span>
+                            </div>
+                            <div class="total-row">
+                                <span id="previewDueDateLabel">Due Date:</span>
+                                <span id="previewDueDate">01/15/2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th width="5%" id="previewItemNoHeader">#</th>
+                                <th width="30%" id="previewItemHeader">Item</th>
+                                <th width="10%" id="previewQtyHeader">Qty</th>
+                                <th width="15%" id="previewPriceHeader">Price</th>
+                                <th width="10%" id="previewTaxHeader">Tax %</th>
+                                <th width="15%" id="previewItemTotalHeader">Item Total</th>
+                                <th width="15%" id="previewAmountHeader">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewItems">
+                            <!-- Items will be dynamically added here -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="totals">
+                        <div class="total-row">
+                            <span id="previewSubtotalLabel">Subtotal:</span>
+                            <span id="previewSubtotal">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span id="previewTaxLabel">Tax:</span>
+                            <span id="previewTax">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span id="previewDiscountLabel">Discount:</span>
+                            <span id="previewDiscount">$0.00</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span id="previewTotalLabel">Total:</span>
+                            <span id="previewTotal">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="invoice-footer">
+                        <div>
+                            <div id="previewPaymentLabel">Payment Details:</div>
+                            <div id="previewPaymentLink">Payment link or UPI ID</div>
+                            <div class="qrcode-container" id="qrcode"></div>
+                        </div>
+                        <div>
+                            <div id="previewSignatureLabel">Signature:</div>
+                            <div class="signature-container">
+                                <img id="previewSignature" class="signature-img" src="" alt="Signature">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="downloadPDF">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </button>
+                    <button class="btn btn-secondary" id="printInvoice">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button class="btn btn-success" id="exportImage">
+                        <i class="fas fa-file-image"></i> Export as Image
+                    </button>
+                    <button class="btn btn-danger" id="clearForm">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
